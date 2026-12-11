@@ -1,21 +1,107 @@
-🔥 پنل Vodiwalker بالاخره منتشر شد! 🚀
+# VodiWalker Panel
 
-یک پنل قدرتمند، سریع و حرفه‌ای برای مدیریت سرویس‌ها و کانفیگ‌ها، با طراحی مدرن و امکانات کاربردی.
-💎 پنل کاملاً رایگان در اختیار شماست و برای استفاده ازش نیازی به پرداخت هزینه ندارید.
+<div align="center">
 
-⚡ پشتیبانی از پروتکل‌های TCP و WS
-🚀 سرعت و پایداری بالا
-🔐 امنیت و مدیریت آسان
-💻 سازگار با سیستم‌ها و دستگاه‌های مختلف
+**پنل وب مدیریت سرویس، لینک‌ها و اشتراک‌ها**
 
-🎥 
-توی آموزش دادم، نحوه نصب، راه‌اندازی و استفاده از پنل رو قدم‌به‌قدم توضیح دادم پس لطفاً ویدیو رو تا انتها تماشا کنید 💙
+[🇮🇷 فارسی](README.md)　|　[🇬🇧 English](README.en.md)
 
-❤️ اگر این پروژه براتون مفید بود، لطفاً حمایت کنید؛ لایک، سابسکرایب و کامنت شما باعث میشه با انگیزه بیشتری پروژه‌های رایگان و آموزش‌های جدید منتشر کنم.
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?style=flat-square&logo=fastapi)
+![CI](https://github.com/Alibodama/vodiwalker_panel/actions/workflows/ci.yml/badge.svg)
 
-🔥 Vodiwalkerقدرتمند، حرفه‌ای و کاملاً رایگان
+</div>
 
-کانال تلگرام : 
-https://t.me/vodiwalkervpn03
-گیت هاب :
-https://github.com/Vodiwalker
+VodiWalker Panel یک برنامهٔ Python/FastAPI برای مدیریت سرویس، لینک و اشتراک با رابط وب است. برنامه از اجرای مستقیم Uvicorn و Docker پشتیبانی می‌کند.
+
+## امکانات
+
+- پنل وب مبتنی بر FastAPI
+- مدیریت لینک‌ها و اشتراک‌ها
+- اتصال اختیاری ربات تلگرام
+- پشتیبانی از تنظیمات پورت و آدرس عمومی هاست
+- ذخیرهٔ داده‌های اجرایی در پوشهٔ دادهٔ قابل تنظیم
+- رابط کاربری تحت وب
+
+## پیش‌نیازها
+
+- Python 3.11 یا بالاتر
+- pip
+- پورت HTTP در دسترس
+
+## نصب و اجرا
+
+```bash
+git clone https://github.com/Alibodama/vodiwalker_panel.git
+cd vodiwalker_panel
+python -m venv .venv
+```
+
+فعال‌سازی محیط:
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+نصب و اجرا:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+```
+
+در Windows PowerShell اگر متغیر PORT تعریف نشده، می‌توانید از `--port 8000` استفاده کنید.
+
+## اجرای Docker
+
+```bash
+docker build -t vodiwalker-panel .
+docker run --rm -p 8000:8000 -e PORT=8000 -v vodiwalker-data:/app/data vodiwalker-panel
+```
+
+برای اجرای واقعی، مسیر Volume را با `DATA_DIR` یا `RAILWAY_VOLUME_MOUNT_PATH` به فضای ذخیره‌سازی پایدار متصل کنید.
+
+## متغیرهای محیطی
+
+| متغیر | توضیح |
+| --- | --- |
+| `PORT` | پورت HTTP؛ پیش‌فرض 8000 |
+| `DATA_DIR` | مسیر داده‌های اجرایی |
+| `RAILWAY_VOLUME_MOUNT_PATH` | مسیر Volume پایدار Railway؛ بر DATA_DIR اولویت دارد |
+| `SECRET_KEY` | کلید ثابت و تصادفی برای نشست‌ها/رمزنگاری؛ در محیط هاست تنظیم شود |
+| `TELEGRAM_BOT_TOKEN` | توکن ربات، فقط در صورت فعال‌سازی تلگرام |
+| `PUBLIC_BASE_URL` | آدرس عمومی سرویس |
+| `TCP_PUBLIC_HOST` / `TCP_PUBLIC_PORT` | اطلاعات عمومی اتصال TCP در صورت نیاز |
+| `VW_TLS` / `VW_FORCE_PORT` | تنظیم TLS و پورت خروجی کانفیگ |
+
+نمونهٔ متغیرها را فقط با placeholder در تنظیمات هاست وارد کنید. هیچ رمز، توکن یا کلید واقعی را در Git ثبت نکنید.
+
+## ذخیره‌سازی و استقرار
+
+پوشهٔ `data/` برای داده‌های runtime است. در هاست‌هایی که فایل‌سیستم موقت دارند، حتماً Volume پایدار متصل کنید. در صورت پشتیبانی برنامه از ذخیره‌سازی خارجی، قبل از Deploy سازگاری آن را در تنظیمات هاست بررسی کنید.
+
+## بررسی کیفیت کد
+
+```bash
+python -m compileall -q .
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions با هر Push و Pull Request، وابستگی‌ها را نصب می‌کند، کد Python را کامپایل و تست‌های پایه را اجرا می‌کند.
+
+## امنیت
+
+- فایل‌های `data/` و `.env` در Git نادیده گرفته می‌شوند.
+- کلیدهای واقعی را فقط در Environment Variables یا Secret Manager هاست قرار دهید.
+- برای استقرار عمومی از HTTPS استفاده کنید.
+- پیش از انتشار عمومی، رمز مدیر و توکن ربات را به مقادیر یکتا و قوی تغییر دهید.
+
+## پشتیبانی
+
+- [GitHub Issues](https://github.com/Alibodama/vodiwalker_panel/issues)
+- [کانال تلگرام](https://t.me/vodiwalkervpn03)
