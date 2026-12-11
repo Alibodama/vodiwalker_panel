@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Runtime state
+data/
+*.log
+logs/
+
+# Local tooling
+.vscode/
+.idea/
+.DS_Store
