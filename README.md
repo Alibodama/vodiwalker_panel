@@ -1,3 +1,8 @@
+<!-- ALIBODAMA_PROJECT_PREVIEW -->
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Alibodama/Alibodama/main/assets/projects/vodiwalker-panel.svg" width="100%" alt="vodiwalker panel — ALIBODAMA project preview" />
+</div>
+
 # VodiWalker Panel
 
 <div align="center">
